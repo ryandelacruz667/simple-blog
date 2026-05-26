@@ -61,13 +61,30 @@ A modern, mobile-friendly blog hosted on **GitHub Pages**, with posts and images
    - `VITE_WRITER_EMAIL` (optional, defaults in app)
 
 3. **Settings → Pages → Build and deployment**  
-   Source: **GitHub Actions**.
+   Source must be **GitHub Actions** (not “Deploy from a branch” on `main`).
 
-4. On push to `main`, the workflow builds with base path `/<repo-name>/` and deploys.
+4. Push to `main` or run **Actions → Deploy to GitHub Pages → Run workflow**.
 
-   Site URL: `https://<username>.github.io/<repo-name>/`
+5. Open: `https://<username>.github.io/<repo-name>/#/`  
+   Example: `https://ryandelacruz667.github.io/simple-blog/#/`
 
-5. If your repo name is not `simple-blog`, update `VITE_BASE_PATH` in `.env.example` for local builds or rely on CI (workflow sets it from `github.event.repository.name`).
+### Blank white page?
+
+| Cause | Fix |
+|--------|-----|
+| Pages source is **main branch** (raw source, not built) | Switch Pages to **GitHub Actions** and wait for a green deploy |
+| Deploy workflow failed | **Actions** tab → open the failed run → fix errors (often missing secrets) |
+| Old build with wrong asset paths | Push a new commit or re-run the workflow after pulling latest code |
+| JS still 404 | Hard refresh (`Ctrl+Shift+R`) or try the `/#/` URL above |
+
+To verify locally before deploy:
+
+```bash
+npm run build
+npm run preview
+```
+
+Then open the preview URL shown in the terminal.
 
 ## Troubleshooting
 
