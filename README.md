@@ -68,6 +68,15 @@ A modern, mobile-friendly blog hosted on **GitHub Pages**, with posts and images
 5. Open: `https://<username>.github.io/<repo-name>/#/`  
    Example: `https://ryandelacruz667.github.io/simple-blog/#/`
 
+### Red X on commit / workflow failed?
+
+1. Open **Actions** → **Deploy to GitHub Pages** → the failed run.
+2. Click the **build** job → expand **Install dependencies** (`npm ci`) to read the exact error.
+3. Common fix: from your project folder run `npm install`, commit `package-lock.json`, and push again.
+4. Re-run: **Actions** → **Deploy to GitHub Pages** → **Run workflow**.
+
+The commit shows a red X when this workflow fails. A separate **pages build and deployment** run may still succeed if Pages is also set to deploy from a branch—that can leave the site blank. Use **only** GitHub Actions as the Pages source (see step 3 above).
+
 ### Blank white page?
 
 | Cause | Fix |
